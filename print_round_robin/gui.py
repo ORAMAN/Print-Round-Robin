@@ -237,6 +237,14 @@ def _build_printer_meter_items(supplies: list[dict], trays: list[dict]) -> list[
     return meters
 
 
+def _printer_meter_display_value(item: dict) -> str:
+    """Use a short label on the card; the details dialog keeps the full tray count."""
+    percent = _normalized_percent(item.get("percent"))
+    if str(item.get("kind", "")).casefold() == "tray" and percent is not None:
+        return f"{percent}%"
+    return str(item.get("value", ""))
+
+
 def _packed_sibling(card: dict, preferred_key: str, fallback_key: str):
     """Return a packed sibling suitable for Tkinter's pack(before=...)."""
     preferred = card.get(preferred_key)
@@ -1928,11 +1936,7 @@ class PrintRoundRobinApp:
             meter["name"].configure(
                 text=item["label"], bg=background, fg=foreground,
             )
-            display_value = (
-                f"{percent}%"
-                if item.get("kind") == "tray" and percent is not None
-                else item["value"]
-            )
+            display_value = _printer_meter_display_value(item)
             meter["value"].configure(
                 text=display_value, bg=background, fg=color,
             )

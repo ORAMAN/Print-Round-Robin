@@ -421,7 +421,7 @@ class PrintRoundRobinApp:
 
         self.tabs = ttk.Notebook(outer)
         self.tabs.pack(fill="both", expand=True)
-        self.monitor_tab = ttk.Frame(self.tabs, padding=10)
+        self.monitor_tab = ttk.Frame(self.tabs, padding=6)
         self.printers_tab = ttk.Frame(self.tabs, padding=10)
         self.settings_tab = ttk.Frame(self.tabs, padding=10)
         self.windows_tab = ttk.Frame(self.tabs, padding=10)
@@ -647,7 +647,7 @@ class PrintRoundRobinApp:
 
     def _build_monitor(self):
         metrics = ttk.Frame(self.monitor_tab)
-        metrics.pack(fill="x", pady=(0, 7))
+        metrics.pack(fill="x", pady=(0, 4))
         self.metric_vars = {}
         labels = (
             ("received", "Принято"),
@@ -658,7 +658,7 @@ class PrintRoundRobinApp:
             ("pages", "Страниц*"),
         )
         for col, (key, title) in enumerate(labels):
-            card = ttk.LabelFrame(metrics, text=title, padding=8)
+            card = ttk.LabelFrame(metrics, text=title, padding=5)
             card.grid(row=0, column=col, sticky="nsew", padx=(0 if col == 0 else 6, 0))
             metrics.columnconfigure(col, weight=1)
             var = tk.StringVar(value="0")
@@ -669,10 +669,10 @@ class PrintRoundRobinApp:
             self.monitor_tab,
             text="* Сумма распознанных страниц принятых заданий. PDF и PostScript; остальные RAW-форматы не оцениваются.",
             style="Muted.TLabel",
-        ).pack(anchor="w", pady=(0, 5))
+        ).pack(anchor="w", pady=(0, 3))
 
         legend = ttk.Frame(self.monitor_tab)
-        legend.pack(fill="x", pady=(0, 5))
+        legend.pack(fill="x", pady=(0, 3))
         self.legend_items = [
             ("ready", "ГОТОВ / ОЖИДАЕТ"),
             ("printing", "ПЕЧАТАЕТ"),
@@ -684,8 +684,8 @@ class PrintRoundRobinApp:
         ]
         for key, caption in self.legend_items:
             item = tk.Frame(legend, bd=0)
-            item.pack(side="left", padx=(0, 14))
-            dot = tk.Label(item, text="●", font=("Segoe UI", 10, "bold"))
+            item.pack(side="left", padx=(0, 8))
+            dot = tk.Label(item, text="●", font=("Segoe UI", 9, "bold"))
             dot.pack(side="left")
             text = ttk.Label(item, text=caption, style="Muted.TLabel")
             text.pack(side="left", padx=(4, 0))
@@ -694,8 +694,8 @@ class PrintRoundRobinApp:
 
         split = ttk.Panedwindow(self.monitor_tab, orient="vertical")
         split.pack(fill="both", expand=True)
-        self.printer_box = ttk.LabelFrame(split, text="Состояние физических принтеров", padding=5)
-        job_box = ttk.LabelFrame(split, text="Задания печати", padding=6)
+        self.printer_box = ttk.LabelFrame(split, text="Состояние физических принтеров", padding=3)
+        job_box = ttk.LabelFrame(split, text="Задания печати", padding=4)
         split.add(self.printer_box, weight=2)
         split.add(job_box, weight=1)
 
@@ -711,8 +711,8 @@ class PrintRoundRobinApp:
         self.monitor_job_box = job_box
 
         # Отдельная панель показывает фактический ход отправки байтов на RAW TCP.
-        self.transfer_box = ttk.LabelFrame(job_box, text="Текущая передача", padding=(7, 5), height=116)
-        self.transfer_box.pack(fill="x", pady=(0, 6))
+        self.transfer_box = ttk.LabelFrame(job_box, text="Текущая передача", padding=(6, 3), height=92)
+        self.transfer_box.pack(fill="x", pady=(0, 4))
         self.transfer_box.pack_propagate(False)
         self.transfer_rows: dict[str, dict] = {}
         self.transfer_empty = ttk.Label(self.transfer_box, text="Нет активных передач", style="Muted.TLabel")
@@ -735,65 +735,65 @@ class PrintRoundRobinApp:
             bg=state_palette["bg"],
             highlightbackground=state_palette["border"],
             highlightcolor=state_palette["border"],
-            highlightthickness=2,
+            highlightthickness=1,
             bd=0,
-            padx=9,
-            pady=7,
+            padx=6,
+            pady=4,
         )
         columns = max(1, int(getattr(self, "printer_grid_columns", 1)))
         frame.grid(
             row=index // columns, column=index % columns, sticky="nsew",
-            padx=4, pady=4,
+            padx=3, pady=3,
         )
         header = tk.Frame(frame, bg=state_palette["bg"])
         header.pack(fill="x")
         name_label = tk.Label(
             header, text=printer.name, bg=state_palette["bg"], fg=state_palette["title"],
-            font=("Segoe UI", 10, "bold"), anchor="w",
+            font=("Segoe UI", 9, "bold"), anchor="w",
         )
         name_label.pack(side="left", fill="x", expand=True)
         dot_label = tk.Label(
             header, text="●", bg=state_palette["bg"], fg=state_palette["dot"],
-            font=("Segoe UI", 15, "bold"),
+            font=("Segoe UI", 11, "bold"),
         )
         dot_label.pack(side="right")
         ip_label = tk.Label(
-            frame, text=f"{printer.host}:{printer.port}", bg=state_palette["bg"],
-            fg=palette["muted"], font=("Segoe UI", 9), anchor="w",
+            header, text=f"{printer.host}:{printer.port}", bg=state_palette["bg"],
+            fg=palette["muted"], font=("Segoe UI", 8), anchor="e",
         )
-        ip_label.pack(fill="x", pady=(0, 3))
+        ip_label.pack(side="right", padx=(6, 8))
         state_label = tk.Label(
             frame, text="ОЖИДАНИЕ ЗАПУСКА", bg=state_palette["bg"],
-            fg=state_palette["text"], font=("Segoe UI", 13, "bold"), anchor="w",
+            fg=state_palette["text"], font=("Segoe UI", 10, "bold"), anchor="w",
         )
-        state_label.pack(fill="x", pady=(1, 2))
+        state_label.pack(fill="x", pady=(1, 1))
         detail_label = tk.Label(
             frame, text="Состояние устройства пока не опрашивалось",
             bg=state_palette["bg"], fg=state_palette["text"],
-            font=("Segoe UI", 9, "bold"), anchor="w", justify="left",
-            wraplength=250,
+            font=("Segoe UI", 8, "bold"), anchor="w", justify="left",
+            wraplength=280,
         )
         detail_label.pack(fill="x")
         notices_label = tk.Label(
             frame, text="", bg=state_palette["bg"],
             fg=self.theme_manager.palette["accent"],
-            font=("Segoe UI", 9), anchor="w", justify="left", wraplength=250,
+            font=("Segoe UI", 8), anchor="w", justify="left", wraplength=280,
         )
-        notices_label.pack(fill="x", pady=(2, 0))
+        notices_label.pack(fill="x", pady=(1, 0))
         toner_label = tk.Label(
             frame, text="", bg=state_palette["bg"],
-            fg=state_palette["text"], font=("Segoe UI", 9), anchor="w",
-            justify="left", wraplength=250,
+            fg=state_palette["text"], font=("Segoe UI", 8), anchor="w",
+            justify="left", wraplength=280,
         )
-        toner_label.pack(fill="x", pady=(3, 0))
+        toner_label.pack(fill="x", pady=(1, 0))
         meter_frame = tk.Frame(frame, bg=state_palette["bg"])
-        meter_frame.pack(fill="x", pady=(2, 0))
+        meter_frame.pack(fill="x", pady=(1, 0))
         footer_label = tk.Label(
             frame, text="Сеть: проверка  •  SNMP: —  •  Заданий: 0",
             bg=state_palette["bg"], fg=palette["muted"],
-            font=("Segoe UI", 8), anchor="w", justify="left", wraplength=250,
+            font=("Segoe UI", 7), anchor="w", justify="left", wraplength=300,
         )
-        footer_label.pack(fill="x", side="bottom", pady=(5, 0))
+        footer_label.pack(fill="x", side="bottom", pady=(2, 0))
 
         card = {
             "frame": frame, "header": header, "name": name_label, "dot": dot_label,
@@ -1813,32 +1813,29 @@ class PrintRoundRobinApp:
         supplies_text = "\n".join(display_parts)
 
         network_text = (
-            "RAW: передача" if current_job else
-            "RAW: нет ответа" if tcp_down else
-            "RAW: OK" if row.get("status") == "Доступен" else
-            "RAW: проверка"
+            "RAW →" if current_job else
+            "RAW ×" if tcp_down else
+            "RAW ✓" if row.get("status") == "Доступен" else
+            "RAW …"
         )
         if not self.config.snmp_enabled:
-            snmp_text = "SNMP: выкл."
+            snmp_text = "SNMP —"
         elif snmp_available is True:
-            snmp_text = "SNMP: OK"
+            snmp_text = "SNMP ✓"
         elif snmp_available is False:
-            snmp_text = "SNMP: нет ответа"
+            snmp_text = "SNMP ×"
         else:
-            snmp_text = "SNMP: опрос..."
-        wsd_port = web.get("wsd_port")
+            snmp_text = "SNMP …"
         if web.get("wsd_available") is True:
-            wsd_text = f"WSD: OK ({wsd_port})"
+            wsd_text = "WSD ✓"
         elif web.get("wsd_available") is False:
-            wsd_text = "WSD: нет ответа"
+            wsd_text = "WSD ×"
         else:
-            wsd_text = "WSD: опрос..."
+            wsd_text = "WSD …"
         footer = (
             f"{network_text}  •  {snmp_text}  •  {wsd_text}  •  "
-            f"Заданий: {row.get('jobs_sent', 0)}"
+            f"Зад.: {row.get('jobs_sent', 0)}"
         )
-        if current_job:
-            footer = f"{footer}  •  ID: {current_job[:14]}"
         self._paint_printer_card(card, state, title, detail, notices_text, supplies_text, footer)
         self._update_printer_meters(
             card, meter_items, self.theme_manager.status.get(
@@ -1851,7 +1848,7 @@ class PrintRoundRobinApp:
     @staticmethod
     def _resize_printer_card_text(card: dict, width: int) -> None:
         """Keep variable-length status and supply text inside its card."""
-        wraplength = max(145, int(width) - 30)
+        wraplength = max(145, int(width) - 18)
         for key in ("detail", "notices", "toner", "footer"):
             try:
                 card[key].configure(wraplength=wraplength)
@@ -1864,16 +1861,16 @@ class PrintRoundRobinApp:
         header.pack(fill="x")
         name_label = tk.Label(
             header, text="", bg=self.theme_manager.palette["panel"],
-            fg=self.theme_manager.palette["text"], font=("Segoe UI", 8), anchor="w",
+            fg=self.theme_manager.palette["text"], font=("Segoe UI", 7), anchor="w",
         )
         name_label.pack(side="left", fill="x", expand=True)
         value_label = tk.Label(
             header, text="", bg=self.theme_manager.palette["panel"],
-            fg=self.theme_manager.palette["text"], font=("Segoe UI", 8, "bold"), anchor="e",
+            fg=self.theme_manager.palette["text"], font=("Segoe UI", 7, "bold"), anchor="e",
         )
         value_label.pack(side="right")
         bar = tk.Canvas(
-            row_frame, height=7, bd=0, highlightthickness=0,
+            row_frame, height=4, bd=0, highlightthickness=0,
             bg=self.theme_manager.palette["panel"],
         )
         bar.pack(fill="x", pady=(1, 0))
@@ -1911,14 +1908,17 @@ class PrintRoundRobinApp:
             parent.pack_forget()
             return
         parent.configure(bg=background)
-        # A hidden meter frame is reinserted explicitly before the always-packed footer.
-        parent.pack(fill="x", pady=(2, 0), before=card["footer"])
+        parent.grid_columnconfigure(0, weight=1, uniform="meter")
+        parent.grid_columnconfigure(1, weight=1, uniform="meter")
+        # Use two compact columns so toner and tray readings do not push the
+        # lower cards out of view on a 1920x1080 monitor.
+        parent.pack(fill="x", pady=(1, 0), before=card["footer"])
         while len(rows) < len(items):
             rows.append(self._create_printer_meter_row(parent))
         while len(rows) > len(items):
             rows.pop()["frame"].destroy()
 
-        for meter, item in zip(rows, items):
+        for index, (meter, item) in enumerate(zip(rows, items)):
             percent = _normalized_percent(item.get("percent"))
             color = _level_color(percent) if percent is not None else foreground
             meter["percent"] = percent if percent is not None else 0
@@ -1928,8 +1928,13 @@ class PrintRoundRobinApp:
             meter["name"].configure(
                 text=item["label"], bg=background, fg=foreground,
             )
+            display_value = (
+                f"{percent}%"
+                if item.get("kind") == "tray" and percent is not None
+                else item["value"]
+            )
             meter["value"].configure(
-                text=item["value"], bg=background, fg=color,
+                text=display_value, bg=background, fg=color,
             )
             meter["bar"].configure(bg=background)
             if percent is None:
@@ -1937,7 +1942,10 @@ class PrintRoundRobinApp:
                 meter["bar"].pack_forget()
             else:
                 meter["bar"].pack(fill="x", pady=(1, 0))
-            meter["frame"].pack(fill="x", pady=(0, 2))
+            meter["frame"].grid(
+                row=index // 2, column=index % 2, sticky="ew",
+                padx=(0, 5 if index % 2 == 0 else 0), pady=(0, 1),
+            )
             if percent is not None:
                 self._draw_printer_meter(meter)
 
@@ -2082,7 +2090,10 @@ class PrintRoundRobinApp:
             f"Адрес: {host}:{config.port if config else 9100}",
             f"Состояние TCP: {row.get('status', 'Нет данных')}",
             f"Состояние SNMP: {'доступен' if row.get('snmp_available') else 'нет ответа' if row.get('snmp_available') is False else 'не опрошен'}",
+            f"Состояние WSD: {'доступен (порт ' + str(web.get('wsd_port')) + ')' if web.get('wsd_available') is True else 'нет ответа' if web.get('wsd_available') is False else 'не опрошен'}",
         ]
+        if row.get("current_job"):
+            lines.append(f"Текущее задание: {row['current_job']}")
         if device:
             lines.append(f"Состояние устройства: {device.get('state_text', device.get('state', 'неизвестно'))}")
             if device.get("status_message"):

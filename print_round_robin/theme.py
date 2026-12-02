@@ -95,7 +95,7 @@ class ThemeManager:
         s.configure("Muted.TLabel", background=p["panel"], foreground=p["muted"], font=("Segoe UI", 9))
         s.configure("App.Muted.TLabel", background=p["app"], foreground=p["muted"], font=("Segoe UI", 9))
         s.configure("Title.TLabel", background=p["app"], foreground=p["text"], font=("Segoe UI", 17, "bold"))
-        s.configure("Metric.TLabel", background=p["panel"], foreground=p["text"], font=("Segoe UI", 19, "bold"))
+        s.configure("Metric.TLabel", background=p["panel"], foreground=p["text"], font=("Segoe UI", 17, "bold"))
         s.configure("TButton", background=p["button"], foreground=p["text"], padding=(11, 7), relief="flat")
         s.map(
             "TButton",
@@ -126,9 +126,9 @@ class ThemeManager:
         s.map("TNotebook.Tab", background=[("selected", p["panel"]), ("active", p["button_active"])])
         s.configure(
             "Treeview", background=p["white"], fieldbackground=p["white"], foreground=p["text"],
-            rowheight=27, bordercolor=p["border"],
+            rowheight=23, bordercolor=p["border"],
         )
-        s.configure("Treeview.Heading", background=p["button"], foreground=p["text"], font=("Segoe UI", 9, "bold"))
+        s.configure("Treeview.Heading", background=p["button"], foreground=p["text"], font=("Segoe UI", 8, "bold"))
         s.map("Treeview", background=[("selected", p["selection"])], foreground=[("selected", p["text"])])
         s.configure("TCheckbutton", background=p["panel"], foreground=p["text"])
         s.map("TCheckbutton", foreground=[("disabled", p["disabled_text"])])

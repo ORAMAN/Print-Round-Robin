@@ -8,6 +8,7 @@ from print_round_robin.gui import (
     _level_color,
     _packed_sibling,
     _partition_printer_messages,
+    _printer_meter_display_value,
 )
 
 
@@ -141,6 +142,20 @@ def test_meter_data_contains_only_real_numeric_toner_and_tray_readings():
         },
     ]
 
+
+
+def test_compact_tray_meter_shows_percent_while_full_count_remains_in_detail_data():
+    items = _build_printer_meter_items([], [{
+        "name": "Кассета 2", "current": 180, "max_capacity": 500,
+        "unit": "листов", "capacity_unit": 8, "percent": 36,
+    }])
+    assert items[0]["value"] == "180/500 листов · 36%"
+    assert _printer_meter_display_value(items[0]) == "36%"
+    assert _printer_meter_display_value({
+        "kind": "tray", "value": "≥1 лист", "percent": None,
+    }) == "≥1 лист"
+    # The source reading remains intact for the detailed printer dialog.
+    assert items[0]["percent"] == 36
 
 def test_percent_only_tray_reading_is_supported_when_mib_unit_is_percent():
     assert _build_printer_meter_items([], [{
